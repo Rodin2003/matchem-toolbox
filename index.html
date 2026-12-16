@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MatChem Toolbox · 材料化学随身工具箱</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-badge">MC</span>
+        <div>
+          <h1>MatChem Toolbox</h1>
+          <p class="subtitle">材料化学随身工具箱 · v0.1</p>
+        </div>
+      </div>
+
+      <!-- 模块导航栏：后续新功能将通过独立分支和 PR 逐步加入 -->
+      <nav class="tab-nav" id="tab-nav" aria-label="功能模块">
+        <button class="tab-btn active" data-tab="molar-mass">摩尔质量</button>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <!-- 模块 1：摩尔质量与元素组成计算器 -->
+      <section class="panel active" id="panel-molar-mass">
+        <div class="panel-header">
+          <h2>化学式摩尔质量与元素组成</h2>
+          <p>支持括号、非整比掺杂（如 <code>LiNi0.8Mn0.1Co0.1O2</code>）及水合物（用 <code>·</code> 或 <code>*</code> 分隔）。</p>
+        </div>
+
+        <form id="molar-form" class="input-row">
+          <div class="input-group">
+            <label for="formula-input">输入化学式</label>
+            <div class="input-with-helper">
+              <input
+                id="formula-input"
+                type="text"
+                placeholder="例如：CuSO4·5H2O 或 LiNi0.8Mn0.1Co0.1O2"
+                autocomplete="off"
+                spellcheck="false"
+                value="LiNi0.8Mn0.1Co0.1O2"
+              />
+              <button type="button" id="insert-dot-btn" class="ghost-btn" title="插入水合物中点符号">插入 ·</button>
+            </div>
+          </div>
+          <button type="submit" class="primary-btn">计算</button>
+        </form>
+
+        <div class="presets">
+          <span class="presets-label">快捷示例：</span>
+          <button type="button" class="chip" data-formula="H2O">H₂O</button>
+          <button type="button" class="chip" data-formula="CuSO4·5H2O">CuSO₄·5H₂O</button>
+          <button type="button" class="chip" data-formula="Al2(SO4)3">Al₂(SO₄)₃</button>
+          <button type="button" class="chip" data-formula="LiNi0.8Mn0.1Co0.1O2">NCM811</button>
+          <button type="button" class="chip" data-formula="La0.7Sr0.3MnO3">LSMO 钙钛矿</button>
+        </div>
+
+        <div id="molar-error" class="error-banner hidden" role="alert"></div>
+
+        <div id="molar-result" class="result-area hidden">
+          <div class="summary-cards">
+            <div class="stat-card highlight">
+              <span class="stat-label">摩尔质量 (M)</span>
+              <strong class="stat-value" id="res-molar-mass">—</strong>
+              <span class="stat-unit">g·mol⁻¹</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">元素种类</span>
+              <strong class="stat-value" id="res-element-count">—</strong>
+              <span class="stat-unit">种</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">化学式总原子数</span>
+              <strong class="stat-value" id="res-atom-count">—</strong>
+              <span class="stat-unit">mol 原子 / mol 分子式</span>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>元素</th>
+                  <th>化学计量数</th>
+                  <th>相对原子质量</th>
+                  <th>质量贡献 (g/mol)</th>
+                  <th>质量分数 (wt%)</th>
+                </tr>
+              </thead>
+              <tbody id="res-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>标准原子量参考 IUPAC · 本地离线运行</span>
+      <span>Git 实战项目：MatChem Toolbox</span>
+    </footer>
+  </div>
+
+  <script src="src/chemistry.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
