@@ -243,10 +243,62 @@
     };
   }
 
+  /**
+   * 计算配制目标溶液所需的溶质摩尔数、理论纯品质量与实际称量质量
+   * @param {Object} params
+   * @param {string} params.formula 溶质化学式
+   * @param {number} params.concentrationMolL 目标浓度 (mol/L)
+   * @param {number} params.volumeMl 目标体积 (mL)
+   * @param {number} [params.purityPercent=100] 试剂纯度 (%)，范围 (0, 100]
+   */
+  function calculateSolutionMass(params) {
+    if (!params || typeof params !== "object") {
+      throw new Error("请提供有效的溶液配制参数。");
+    }
+
+    const {
+      formula,
+      concentrationMolL,
+      volumeMl,
+      purityPercent = 100
+    } = params;
+
+    if (typeof concentrationMolL !== "number" || !Number.isFinite(concentrationMolL) || concentrationMolL <= 0) {
+      throw new Error("目标浓度必须为大于 0 的有效数字。");
+    }
+
+    if (typeof volumeMl !== "number" || !Number.isFinite(volumeMl) || volumeMl <= 0) {
+      throw new Error("目标体积必须为大于 0 的有效数字。");
+    }
+
+    if (typeof purityPercent !== "number" || !Number.isFinite(purityPercent) || purityPercent <= 0 || purityPercent > 100) {
+      throw new Error("试剂纯度必须在 (0, 100] 范围内（例如 99 表示 99%）。");
+    }
+
+    const molarResult = calculateMolarMass(formula);
+    const molesNeeded = concentrationMolL * (volumeMl / 1000);
+    const pureMassG = molesNeeded * molarResult.molarMass;
+    const actualMassG = pureMassG / (purityPercent / 100);
+    const actualMassMg = actualMassG * 1000;
+
+    return {
+      formula: molarResult.formula,
+      molarMass: molarResult.molarMass,
+      concentrationMolL,
+      volumeMl,
+      purityPercent,
+      molesNeeded,
+      pureMassG,
+      actualMassG,
+      actualMassMg
+    };
+  }
+
   const api = {
     ELEMENTS,
     parseFormula,
-    calculateMolarMass
+    calculateMolarMass,
+    calculateSolutionMass
   };
 
   if (typeof module !== "undefined" && module.exports) {

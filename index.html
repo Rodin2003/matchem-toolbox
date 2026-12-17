@@ -20,6 +20,7 @@
       <!-- 模块导航栏：后续新功能将通过独立分支和 PR 逐步加入 -->
       <nav class="tab-nav" id="tab-nav" aria-label="功能模块">
         <button class="tab-btn active" data-tab="molar-mass">摩尔质量</button>
+        <button class="tab-btn" data-tab="solution">溶液配制</button>
       </nav>
     </header>
 
@@ -93,6 +94,127 @@
               <tbody id="res-table-body"></tbody>
             </table>
           </div>
+        </div>
+      </section>
+
+      <!-- 模块 2：溶液配制与固体称量计算器 -->
+      <section class="panel" id="panel-solution">
+        <div class="panel-header">
+          <h2>溶液配制与固体称量计算器</h2>
+          <p>根据目标浓度、体积与试剂纯度，自动计算所需溶质摩尔数、理论纯品质量及实际称量质量。</p>
+        </div>
+
+        <form id="solution-form" class="solution-form">
+          <div class="solution-grid">
+            <div class="input-group">
+              <label for="sol-formula-input">溶质化学式</label>
+              <div class="input-with-helper">
+                <input
+                  id="sol-formula-input"
+                  type="text"
+                  placeholder="例如：CuSO4·5H2O 或 NaOH"
+                  autocomplete="off"
+                  spellcheck="false"
+                  value="CuSO4·5H2O"
+                />
+                <button type="button" id="sol-insert-dot-btn" class="ghost-btn" title="插入水合物中点符号">插入 ·</button>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="sol-conc-input">目标浓度</label>
+              <div class="input-with-unit">
+                <input
+                  id="sol-conc-input"
+                  type="number"
+                  step="any"
+                  min="0"
+                  placeholder="例如：0.1"
+                  value="0.1"
+                />
+                <select id="sol-conc-unit" aria-label="浓度单位">
+                  <option value="mol/L" selected>mol/L</option>
+                  <option value="mmol/L">mmol/L</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="sol-vol-input">目标体积</label>
+              <div class="input-with-unit">
+                <input
+                  id="sol-vol-input"
+                  type="number"
+                  step="any"
+                  min="0"
+                  placeholder="例如：100"
+                  value="100"
+                />
+                <select id="sol-vol-unit" aria-label="体积单位">
+                  <option value="mL" selected>mL</option>
+                  <option value="L">L</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="sol-purity-input">试剂纯度 (%)</label>
+              <div class="input-with-unit">
+                <input
+                  id="sol-purity-input"
+                  type="number"
+                  step="any"
+                  min="0"
+                  max="100"
+                  placeholder="1 ~ 100"
+                  value="99"
+                />
+                <span class="unit-addon">%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="primary-btn">计算称量质量</button>
+          </div>
+        </form>
+
+        <div class="presets">
+          <span class="presets-label">快捷示例：</span>
+          <button type="button" class="chip" data-formula="CuSO4·5H2O" data-conc="0.1" data-conc-unit="mol/L" data-vol="100" data-vol-unit="mL" data-purity="99">CuSO₄·5H₂O (0.1 mol/L, 100 mL)</button>
+          <button type="button" class="chip" data-formula="NaOH" data-conc="1" data-conc-unit="mol/L" data-vol="250" data-vol-unit="mL" data-purity="96">NaOH (1 mol/L, 250 mL, 96%)</button>
+          <button type="button" class="chip" data-formula="NaCl" data-conc="0.5" data-conc-unit="mol/L" data-vol="500" data-vol-unit="mL" data-purity="99.5">NaCl (0.5 mol/L, 500 mL)</button>
+          <button type="button" class="chip" data-formula="KMnO4" data-conc="20" data-conc-unit="mmol/L" data-vol="250" data-vol-unit="mL" data-purity="99">KMnO₄ (20 mmol/L, 250 mL)</button>
+          <button type="button" class="chip" data-formula="FeCl3·6H2O" data-conc="50" data-conc-unit="mmol/L" data-vol="1" data-vol-unit="L" data-purity="99">FeCl₃·6H₂O (50 mmol/L, 1 L)</button>
+        </div>
+
+        <div id="sol-error" class="error-banner hidden" role="alert"></div>
+
+        <div id="sol-result" class="result-area hidden">
+          <div class="summary-cards">
+            <div class="stat-card">
+              <span class="stat-label">对应摩尔质量 (M)</span>
+              <strong class="stat-value" id="sol-res-molar">—</strong>
+              <span class="stat-unit">g·mol⁻¹</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">所需溶质摩尔数 (n)</span>
+              <strong class="stat-value" id="sol-res-moles">—</strong>
+              <span class="stat-unit" id="sol-res-moles-unit">mol</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">理论纯品质量</span>
+              <strong class="stat-value" id="sol-res-pure">—</strong>
+              <span class="stat-unit">g</span>
+            </div>
+            <div class="stat-card highlight">
+              <span class="stat-label">实际应称量质量</span>
+              <strong class="stat-value" id="sol-res-actual-g">—</strong>
+              <span class="stat-unit" id="sol-res-actual-mg">g (— mg)</span>
+            </div>
+          </div>
+
+          <div class="formula-note" id="sol-formula-note"></div>
         </div>
       </section>
     </main>
