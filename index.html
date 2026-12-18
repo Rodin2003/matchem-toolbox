@@ -13,7 +13,7 @@
         <span class="brand-badge">MC</span>
         <div>
           <h1>MatChem Toolbox</h1>
-          <p class="subtitle">材料化学随身工具箱 · v0.1</p>
+          <p class="subtitle">材料化学随身工具箱 · v0.2 (XRD)</p>
         </div>
       </div>
 
@@ -21,6 +21,7 @@
       <nav class="tab-nav" id="tab-nav" aria-label="功能模块">
         <button class="tab-btn active" data-tab="molar-mass">摩尔质量</button>
         <button class="tab-btn" data-tab="solution">溶液配制</button>
+        <button class="tab-btn" data-tab="xrd">XRD 换算</button>
       </nav>
     </header>
 
@@ -217,6 +218,115 @@
           <div class="formula-note" id="sol-formula-note"></div>
         </div>
       </section>
+
+      <!-- 模块 3：XRD 布拉格方程换算器 -->
+      <section class="panel" id="panel-xrd">
+        <div class="panel-header">
+          <h2>XRD 布拉格方程换算器</h2>
+          <p>基于布拉格方程 <code>nλ = 2d·sinθ</code>，支持常用靶材波长与 <code>2θ ↔ d</code> 双向换算。</p>
+        </div>
+
+        <div class="xrd-mode-switch" role="group" aria-label="换算方向">
+          <button type="button" class="xrd-mode-btn active" data-mode="twoThetaToD">已知 2θ 算 d</button>
+          <button type="button" class="xrd-mode-btn" data-mode="dToTwoTheta">已知 d 反算 2θ</button>
+        </div>
+
+        <form id="xrd-form" class="solution-form">
+          <div class="solution-grid">
+            <div class="input-group">
+              <label for="xrd-target-select">X 射线靶材</label>
+              <select id="xrd-target-select" aria-label="X 射线靶材">
+                <option value="cu" selected>Cu Kα (1.5406 Å)</option>
+                <option value="co">Co Kα (1.78897 Å)</option>
+                <option value="mo">Mo Kα (0.71073 Å)</option>
+                <option value="custom">自定义波长</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label for="xrd-wavelength-input">入射波长 λ (Å)</label>
+              <div class="input-with-unit">
+                <input
+                  id="xrd-wavelength-input"
+                  type="number"
+                  step="any"
+                  min="0"
+                  placeholder="例如：1.5406"
+                  value="1.5406"
+                />
+                <span class="unit-addon">Å</span>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="xrd-order-input">衍射级数 n</label>
+              <input
+                id="xrd-order-input"
+                type="number"
+                step="1"
+                min="1"
+                placeholder="默认 1"
+                value="1"
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="xrd-value-input" id="xrd-value-label">衍射角 2θ (°)</label>
+              <div class="input-with-unit">
+                <input
+                  id="xrd-value-input"
+                  type="number"
+                  step="any"
+                  placeholder="例如：28.44"
+                  value="28.44"
+                />
+                <span class="unit-addon" id="xrd-value-unit">°</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="primary-btn">换算</button>
+          </div>
+        </form>
+
+        <div class="presets">
+          <span class="presets-label">快捷示例：</span>
+          <button type="button" class="chip" data-mode="twoThetaToD" data-target="cu" data-order="1" data-value="28.44">Si (111) · 2θ = 28.44° (Cu Kα)</button>
+          <button type="button" class="chip" data-mode="twoThetaToD" data-target="cu" data-order="1" data-value="47.30">Si (220) · 2θ = 47.30° (Cu Kα)</button>
+          <button type="button" class="chip" data-mode="dToTwoTheta" data-target="cu" data-order="1" data-value="3.354">石墨 (002) · d = 3.354 Å (Cu Kα)</button>
+          <button type="button" class="chip" data-mode="twoThetaToD" data-target="co" data-order="1" data-value="33.17">Si (111) · 2θ = 33.17° (Co Kα)</button>
+        </div>
+
+        <div id="xrd-error" class="error-banner hidden" role="alert"></div>
+
+        <div id="xrd-result" class="result-area hidden">
+          <div class="summary-cards">
+            <div class="stat-card highlight">
+              <span class="stat-label" id="xrd-res-primary-label">晶面间距 (d)</span>
+              <strong class="stat-value" id="xrd-res-primary-value">—</strong>
+              <span class="stat-unit" id="xrd-res-primary-unit">Å</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label" id="xrd-res-secondary-label">半衍射角 (θ)</span>
+              <strong class="stat-value" id="xrd-res-secondary-value">—</strong>
+              <span class="stat-unit" id="xrd-res-secondary-unit">°</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">入射波长 (λ)</span>
+              <strong class="stat-value" id="xrd-res-wavelength">—</strong>
+              <span class="stat-unit" id="xrd-res-wavelength-meta">Cu Kα</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">衍射条件</span>
+              <strong class="stat-value" id="xrd-res-order">n = 1</strong>
+              <span class="stat-unit" id="xrd-res-sintheta">sin θ = —</span>
+            </div>
+          </div>
+
+          <div class="formula-note" id="xrd-formula-note"></div>
+        </div>
+      </section>
     </main>
 
     <footer class="app-footer">
@@ -227,5 +337,6 @@
 
   <script src="src/chemistry.js"></script>
   <script src="src/app.js"></script>
+  <script src="src/xrd.js"></script>
 </body>
 </html>

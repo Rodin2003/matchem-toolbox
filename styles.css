@@ -431,3 +431,35 @@ tbody tr:last-child td {
   font-size: 13px;
   color: var(--text-muted);
 }
+
+/* XRD 模块换算方向切换 */
+.xrd-mode-switch {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  gap: 4px;
+  margin-bottom: 18px;
+}
+
+.xrd-mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 7px 16px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.xrd-mode-btn:hover {
+  color: var(--primary);
+}
+
+.xrd-mode-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+}
