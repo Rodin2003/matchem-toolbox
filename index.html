@@ -13,7 +13,7 @@
         <span class="brand-badge">MC</span>
         <div>
           <h1>MatChem Toolbox</h1>
-          <p class="subtitle">材料化学随身工具箱 · v0.1</p>
+          <p class="subtitle">材料化学随身工具箱 · v0.2 (单位换算)</p>
         </div>
       </div>
 
@@ -21,6 +21,7 @@
       <nav class="tab-nav" id="tab-nav" aria-label="功能模块">
         <button class="tab-btn active" data-tab="molar-mass">摩尔质量</button>
         <button class="tab-btn" data-tab="solution">溶液配制</button>
+        <button class="tab-btn" data-tab="unit-conv">单位换算</button>
       </nav>
     </header>
 
@@ -217,6 +218,130 @@
           <div class="formula-note" id="sol-formula-note"></div>
         </div>
       </section>
+
+      <!-- 模块 3：材料常用单位换算器 -->
+      <section class="panel" id="panel-unit-conv">
+        <div class="panel-header">
+          <h2>材料常用单位换算器</h2>
+          <p>支持能量/光谱（eV、kJ/mol、cm⁻¹、nm）一键互转，以及常用温标（℃、K、℉）换算。</p>
+        </div>
+
+        <div class="unit-section">
+          <h3>能量 / 光谱互转</h3>
+          <form id="energy-form" class="input-row">
+            <div class="input-group">
+              <label for="energy-value-input">输入数值与单位</label>
+              <div class="input-with-unit">
+                <input
+                  id="energy-value-input"
+                  type="number"
+                  step="any"
+                  min="0"
+                  placeholder="例如：1.24"
+                  value="1.24"
+                />
+                <select id="energy-unit-select" aria-label="能量或光谱单位">
+                  <option value="eV" selected>eV</option>
+                  <option value="kJ/mol">kJ/mol</option>
+                  <option value="cm-1">cm⁻¹</option>
+                  <option value="nm">nm</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="primary-btn">换算</button>
+          </form>
+
+          <div class="presets">
+            <span class="presets-label">快捷示例：</span>
+            <button type="button" class="chip" data-conv-type="energy" data-value="1.12" data-unit="eV">Si 带隙 (1.12 eV)</button>
+            <button type="button" class="chip" data-conv-type="energy" data-value="3.2" data-unit="eV">TiO₂ 带隙 (3.2 eV)</button>
+            <button type="button" class="chip" data-conv-type="energy" data-value="532" data-unit="nm">绿光激光 (532 nm)</button>
+            <button type="button" class="chip" data-conv-type="energy" data-value="1600" data-unit="cm-1">特征红外峰 (1600 cm⁻¹)</button>
+          </div>
+
+          <div id="energy-error" class="error-banner hidden" role="alert"></div>
+
+          <div id="energy-result" class="result-area">
+            <div class="summary-cards">
+              <div class="stat-card highlight">
+                <span class="stat-label">电子伏特</span>
+                <strong class="stat-value" id="res-unit-ev">—</strong>
+                <span class="stat-unit">eV</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">摩尔能量</span>
+                <strong class="stat-value" id="res-unit-kj">—</strong>
+                <span class="stat-unit">kJ·mol⁻¹</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">波数</span>
+                <strong class="stat-value" id="res-unit-cm">—</strong>
+                <span class="stat-unit">cm⁻¹</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">波长</span>
+                <strong class="stat-value" id="res-unit-nm">—</strong>
+                <span class="stat-unit">nm</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="section-divider" />
+
+        <div class="unit-section">
+          <h3>温度互转 (℃ ↔ K ↔ ℉)</h3>
+          <form id="temp-form" class="input-row">
+            <div class="input-group">
+              <label for="temp-value-input">输入温度与温标</label>
+              <div class="input-with-unit">
+                <input
+                  id="temp-value-input"
+                  type="number"
+                  step="any"
+                  placeholder="例如：25"
+                  value="25"
+                />
+                <select id="temp-unit-select" aria-label="温度单位">
+                  <option value="C" selected>℃</option>
+                  <option value="K">K</option>
+                  <option value="F">℉</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="primary-btn">换算</button>
+          </form>
+
+          <div class="presets">
+            <span class="presets-label">快捷示例：</span>
+            <button type="button" class="chip" data-conv-type="temp" data-value="25" data-unit="C">室温 (25 ℃)</button>
+            <button type="button" class="chip" data-conv-type="temp" data-value="77" data-unit="K">液氮温度 (77 K)</button>
+            <button type="button" class="chip" data-conv-type="temp" data-value="800" data-unit="C">高温退火 (800 ℃)</button>
+          </div>
+
+          <div id="temp-error" class="error-banner hidden" role="alert"></div>
+
+          <div id="temp-result" class="result-area">
+            <div class="summary-cards">
+              <div class="stat-card highlight">
+                <span class="stat-label">摄氏温度</span>
+                <strong class="stat-value" id="res-unit-c">—</strong>
+                <span class="stat-unit">℃</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">热力学温度</span>
+                <strong class="stat-value" id="res-unit-k">—</strong>
+                <span class="stat-unit">K</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">华氏温度</span>
+                <strong class="stat-value" id="res-unit-f">—</strong>
+                <span class="stat-unit">℉</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="app-footer">
@@ -227,5 +352,6 @@
 
   <script src="src/chemistry.js"></script>
   <script src="src/app.js"></script>
+  <script src="src/units.js"></script>
 </body>
 </html>
