@@ -432,6 +432,20 @@ tbody tr:last-child td {
   color: var(--text-muted);
 }
 
+/* 单位换算模块样式补充 */
+.unit-section h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-main, #1e293b);
+}
+
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--border, #e2e8f0);
+  margin: 24px 0;
+}
+
 /* XRD 模块换算方向切换 */
 .xrd-mode-switch {
   display: inline-flex;
